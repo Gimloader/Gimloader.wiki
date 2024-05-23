@@ -28,6 +28,6 @@ At any point, you can open the mod menu by pressing `alt + p`.
 
 </details>
 
-Once in the mod menu, you can create or import plugins with the two buttons at the top. There are some example plugins [here](https://raw.githubusercontent.com/TheLazySquid/Gimloader/main/plugins/).
+Once in the mod menu, you can create or import plugins with the two buttons at the top. There are some example plugins [here](https://github.com/TheLazySquid/Gimloader/tree/main/plugins).
 
 You can check for updates to the modloader with the update button at the top left. If it is the first time you do this, Tampermonkey will ask whether to allow Gimloader to use cross-origin resources. Hit "Always allow" so you don't have to do this every time.
