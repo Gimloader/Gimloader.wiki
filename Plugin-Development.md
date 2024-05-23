@@ -1,0 +1,37 @@
+# Plugin Development
+
+## Plugin Structure
+
+Plugins should start with a jsdoc comment that looks like this to give some information about the plugin (more info [here](https://github.com/TheLazySquid/Gimloader/wiki/Plugin-Headers)).
+
+```javascript
+/**
+ * @name Plugin Name
+ * @description A description of the plugin
+ * @author Your Name
+ */
+```
+
+Additionally, if your plugin requires cleanup when turned off please export a function called onStop, like so:
+
+```javascript
+export function onStop() {
+  // clean up whatever you need to here
+}
+```
+
+## API
+
+The api reference can be found [here](https://github.com/TheLazySquid/Gimloader/wiki/Plugin-API).
+
+## Build Tools
+
+Gimloader provides an easy way to build more complex plugins. Find more information [here](https://github.com/TheLazySquid/Gimloader/wiki/Build-Tools).
+
+## Types
+
+When using gimloader for a project, toss this somewhere in your project to get types for the api:
+
+```typescript
+/// <reference types="gimloader" />
+```
