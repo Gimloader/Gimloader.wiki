@@ -45,6 +45,7 @@ Here's what a debug userscript might look like:
 // @grant       GM_getValue
 // @grant       GM_setValue
 // @grant       GM_deleteValue
+// @grant       GM_listValues
 // @grant       unsafeWindow
 // @grant       GM.registerMenuCommand
 // @grant       GM.xmlHttpRequest
