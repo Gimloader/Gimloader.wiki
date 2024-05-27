@@ -70,8 +70,9 @@ This indicates that all keys should be released. This should be used when keys g
 
 `GL.UI.showModal(element: ReactElement | HTMLElement, options?: object)`
 
-Shows a customizable modal with the given element as the content. It accepts the following options:
+Shows a customizable modal with the given element as the content. It accepts the following options, all of which are optional:
 
+- `id`: The ID of the modal. There can only be one of each modal with a given ID open at a time.
 - `title`: The title of the modal
 - `style`: A string of any styles you want to apply to the modal
 - `className`: A class to add to the modal
