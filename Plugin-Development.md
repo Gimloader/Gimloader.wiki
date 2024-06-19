@@ -24,6 +24,10 @@ export function openSettingsMenu() {
 }
 ```
 
+## Library Structure
+
+Libraries are the same as plugins, but they require @isLibrary at the top and do not recognize the openSettingsMenu function.
+
 ## API
 
 The api reference can be found [here](https://github.com/TheLazySquid/Gimloader/wiki/Plugin-API).
