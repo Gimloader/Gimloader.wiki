@@ -152,6 +152,16 @@ Sets a value in storage.
 
 Deletes a value from storage.
 
+### GL.lib
+
+`GL.lib(libName: string): any`
+
+Returns the current value of a library, if it is loaded.
+
+`GL.lib.getLib(libName: string): Lib`
+
+Returns a library's wrapping class, if it is installed.
+
 ### Events
 
 Gimloader also has a few events that you can listen to:
@@ -163,3 +173,7 @@ Fires when Gimkit begins loading into a game.
 `GL.addEventListener("loadEnd", () => void)`
 
 Fires when the load is complete.
+
+`GL.addEventListener("reactLoaded", () => void`
+
+Fires when both React and ReactDOM are intercepted by Gimloader.
