@@ -34,9 +34,10 @@ The build tools are configured using a GL.config.js file in the root of your pro
 - `version`: The version of the plugin to be displayed. This will help with updating plugins.
 - `downloadUrl`: A URL to download the raw plugin from, typically from a Github repo. Without this, the option to check for updates for the plugin will not be available.
 - `plugins`: Under the hood, Gimloader uses rollup to bundle projects. This property allows you to pass in an array of [rollup plugins](https://rollupjs.org/configuration-options/#output-plugins) to use. Ex: `plugins: [someRollupPlugin()]`.
-- `reloadRequired`: Whether or not the plugin requires a reload to take effect. This is optional, and defaults to false. If set to true, the user will be prompted to reload their page when the plugin is enabled.
+- `reloadRequired`: Whether or not the plugin requires a reload to take effect. This is optional, and defaults to false. If set to true, the user will be prompted to reload their page when the plugin is enabled. If set to 'ingame', the user will only be prompted if the plugin is enabled mid-game.
 - `rollupOptions`: Anything in here will be passed to Rollup's `rollup` function.
 - `outputOptions`: Anything in here will be passed to Rollup's `bundle.write`.
+- `libs`: An array of strings to indicate what libraries the plugin needs. Each string should be structured as the following `[library name]` or `[library name] | [library download URL]`.
 
 Here is an example GL.config.js file:
 
