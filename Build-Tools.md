@@ -2,7 +2,7 @@
 
 ## Installation
 
-To use Gimloader's build tools, you should first install them globally. You can do this by running the following command:
+To use Gimloader's build tools, first install [Node.js](https://nodejs.org/). Then, run the following command anywhere:
 
 ```bash
 npm install -g gimloader@github:TheLazySquid/Gimloader
@@ -10,7 +10,7 @@ npm install -g gimloader@github:TheLazySquid/Gimloader
 
 ## Commands
 
-When Gimloader is installed in an npm project, it adds the `gimloader` (or `gl`) command, which can be run with npx or npm scripts. The command has the following subcommands:
+When Gimloader is installed in an npm project, it adds the `gimloader` (or `gl`) command, which can be run anywhere. The command has the following subcommands:
 
 ### `gl init`
 
