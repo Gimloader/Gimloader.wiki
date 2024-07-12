@@ -5,53 +5,51 @@
 To use Gimloader's build tools, first install [Node.js](https://nodejs.org/). Then, run the following command anywhere:
 
 ```bash
-npm install -g gimloader@github:TheLazySquid/Gimloader
+npm install -g @gimloader/build
 ```
 
-## Commands
+## Usage
 
-When Gimloader is installed in an npm project, it adds the `gimloader` (or `gl`) command, which can be run anywhere. The command has the following subcommands:
+When Gimloader is installed globally, it adds the `gimloader` (or `gl`) command, which can be run anywhere.
 
-### `gl init`
+### Setup
 
-This initializes new project with the neccesary setup. You can select from several plugins to start with. This should be run from within the directory you want to create the project in.
+To get started, make an empty folder and run the following command in the terminal:
 
-### `gl build`
-
-This will build the project based on the configuration in GL.config.js. It will output the built files to the `build` directory.
-
-## Configuration
-
-The build tools are configured using a GL.config.js file in the root of your project. This file should export an object with the following properties:
-
-- `input`: The entry point of your project. Ex: `src/index.js`
-- `name`: The name of the plugin. This will be used as the name of the output file. Ex: `my-plugin`
-- `description`: A description of the plugin.
-- `author`: The author of the plugin.
-
-### Optional Properties
-
-- `version`: The version of the plugin to be displayed. This will help with updating plugins.
-- `downloadUrl`: A URL to download the raw plugin from, typically from a Github repo. Without this, the option to check for updates for the plugin will not be available.
-- `plugins`: Under the hood, Gimloader uses rollup to bundle projects. This property allows you to pass in an array of [rollup plugins](https://rollupjs.org/configuration-options/#output-plugins) to use. Ex: `plugins: [someRollupPlugin()]`.
-- `reloadRequired`: Whether or not the plugin requires a reload to take effect. This is optional, and defaults to false. If set to true, the user will be prompted to reload their page when the plugin is enabled. If set to 'ingame', the user will only be prompted if the plugin is enabled mid-game.
-- `rollupOptions`: Anything in here will be passed to Rollup's `rollup` function.
-- `outputOptions`: Anything in here will be passed to Rollup's `bundle.write`.
-- `libs`: An array of strings to indicate what libraries the plugin needs. Each string should be structured as the following `[library name]` or `[library name] | [library download URL]`.
-
-Here is an example GL.config.js file:
-
-```js
-import typescript from '@rollup/plugin-typescript';
-
-module.exports = {
-    input: 'src/index.js',
-    name: 'my-plugin',
-    description: 'A description of my plugin',
-    author: 'My Name',
-    plugins: [typescript()]
-};
+```bash
+gl init
 ```
+
+From there you will be given some options to choose from. This command will generate the file `GL.config.js`, which houses the configuration for the build tools.
+
+##### Mandatory Fields
+- `input`: The input file that will be compiled.
+- `name`: The name of the plugin / library.
+- `description`: A brief description of the plugin / library.
+- `author`: The author of the plugin / library.
+
+##### Optional Fields
+- `version`: The version of the plugin / library.
+- `downloadUrl`: The download URL for the plugin / library, used by Gimloader for updates.
+- `plugins`: An array of Rollup plugins to use.
+- `rollupOptions`: Options to pass to Rollup.
+- `outputOptions`: Options to pass to Rollup's output.
+
+##### Plugin Fields (Optional)
+- `reloadRequired`: Set to true if the plugin needs a reload to take effect, or set to "ingame" if it only needs a reload when in-game.
+- `libs`: A list of libraries to load. These strings should look like either "[library name]" or "[library name] | [download url]".
+- `optionalLibs`: The same as libs, but the plugin will still be run without these libraries.
+
+##### Library Fields
+- `isLibrary`: Set to true if the plugin is a library.
+
+### Building
+
+Running `gl build` will compile the plugin / library and output it to `build/[plugin name].js`.
+
+### Hot Reload
+
+Running `gl serve` will start a local server to host the plugin / library. If the "Poll for plugins/libraries being served locally" setting is enabled on Gimloader, it will automatically detect changes to the plugin / library and reload it. By default, the plugin will be built whenever you save its files, but passing --manual will change it to only build when pressing enter in the terminal.
 
 ## Notes
 
