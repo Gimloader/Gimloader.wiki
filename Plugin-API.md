@@ -38,9 +38,17 @@ The room for the transport (if any) that Gimkit is currently using
 
 `GL.net.[transport].addEventListener(channel: string, (data: CustomEvent<any>) => void)`
 
-Fires whenever a message is sent on a specific channel.
+Fires whenever a message is received on a specific channel.
 
 `GL.net.[transport].addEventListener(channel: "*", (data: CustomEvent<{ channel: string, message: any }>) => void)`
+
+Fires whenever a message is received on any channel.
+
+`GL.net.colyseus.addEventListener(channel: "send:[string]", (data: CustomEvent<any>) => void)`
+
+Fires whenever a message is sent on a specific channel.
+
+`GL.net.colyseus.addEventListener(channel: "send:*", (data: CustomEvent<{ channel: string, message: any }>) => void)`
 
 Fires whenever a message is sent on any channel.
 
