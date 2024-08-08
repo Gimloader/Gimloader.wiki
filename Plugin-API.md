@@ -182,6 +182,6 @@ Fires when Gimkit begins loading into a game.
 
 Fires when the load is complete.
 
-`GL.addEventListener("reactLoaded", () => void`
+`GL.addEventListener("reactLoaded", () => void`)
 
 Fires when both React and ReactDOM are intercepted by Gimloader.
