@@ -70,6 +70,19 @@ Adds a hotkey to be called whenever all the keys are pressed. The keys MUST be i
 
 Removes a hotkey.
 
+`GL.hotkeys.addConfigurable(pluginName: string, hotkeyId: string, callback: (e: KeyboardEvent) => void, options: object)`
+
+Adds a hotkey which the user can change and have their changes saved. It accepts the following options:
+
+- `category`: The category for the hotkey to be under
+- `title`: The title to use for the hotkey
+- `preventDefault (optional)`: Whether to call event.preventDefault() automatically
+- `defaultKeys (optional)`: A set of keys that will be used by default
+
+`GL.hotkeys.removeConfigurable(pluginName: string, hotkeyId: string)`
+
+Removes a configurable hotkey with a given pluginName and hotkeyId.
+
 `GL.hotkey.releaseAll()`
 
 This indicates that all keys should be released. This should be used when keys get released without a keyup event happening. For example, if a hotkey opens an alert, the `keyup` event will never be fired, and the hotkey manager has no way of knowing that the key has been released.
