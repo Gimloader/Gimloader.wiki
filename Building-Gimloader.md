@@ -4,12 +4,12 @@ If you want to build Gimloader from source to make changes, it's pretty easy.
 
 ## Setup
 
-Before you do this, make sure you have [Node.js](https://nodejs.org/) and [Git](https://git-scm.com/) installed.
+Before you do this, make sure you have [Node.js](https://nodejs.org/), [Bun](https://bun.sh/), and [Git](https://git-scm.com/) installed.
 
 1. Open a terminal to wherever you want the folder to be
 2. Run `git clone https://github.com/TheLazySquid/Gimloader.git`
 3. Run `cd gimloader`
-4. Run `npm i`
+4. Run `bun i`
 
 ## Building
 
