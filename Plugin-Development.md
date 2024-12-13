@@ -38,8 +38,8 @@ Gimloader provides an easy way to build more complex plugins. Find more informat
 
 ## Types
 
-When using gimloader for a project, toss this somewhere in your project to get types for the api:
+When using gimloader for a project, run this in your project to get types for the api:
 
-```typescript
-When using gimloader for a project, run `npm i -D @types/gimloader@github:TheLazySquid/Gimloader` to get types for the api.
+```bash
+npm i -D @types/gimloader@github:TheLazySquid/Gimloader
 ```
